@@ -304,17 +304,23 @@ def draw(c):
         c.ellipse(cx, 662, 34, 22, CREAM)
         for dx in (-12, 0, 12):
             c.thick_polyline([(cx + dx, 654), (cx + dx, 668)], 2, MOUTH)
-    c.ellipse(662, 600, 30, 38, CREAM)                  # raised paw
-    for dx, dy in ((-12, -8), (0, -14), (12, -8)):
-        c.disc(662 + dx, 600 + dy, 6, TONGUE)           # toe beans
+    # --- raised paw WAVING beside the face (P1 fix: was cream-on-cream,
+    # trapped between chin and rim — only pink dots showed). Now: an arm
+    # rising from the cup + a FUR paw with outline ring, clear of the head.
+    c.ellipse(700, 648, 20, 36, CREAM)                  # arm from the cup
+    c.ellipse(700, 595, 32, 40, EAR)                    # outline ring
+    c.ellipse(700, 595, 28, 36, FUR)                    # waving paw
+    for dx, dy in ((-12, -10), (0, -16), (12, -10)):
+        c.disc(700 + dx, 595 + dy, 6, TONGUE)           # toe beans
 
     # --- steam curls at the sides of the head (outside the face) -----------
+    # P2 fix: thicker (w 8) + wider S-curves so they read as steam, not thread
     for x0, ph in ((268, 0.0), (756, 1.4)):
         pts = []
         for k in range(21):
             t = k / 20
-            pts.append((x0 + 20 * math.sin(t * 5.2 + ph), 640 - t * 170))
-        c.thick_polyline(pts, 5, STEAM)
+            pts.append((x0 + 26 * math.sin(t * 6.5 + ph), 640 - t * 170))
+        c.thick_polyline(pts, 8, STEAM)
 
     # --- sparkles ----------------------------------------------------------------
     for cx, cy, r in ((180, 300, 16), (852, 320, 14), (884, 620, 12),
